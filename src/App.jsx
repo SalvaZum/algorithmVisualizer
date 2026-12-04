@@ -1,23 +1,25 @@
 import { useEffect, useState } from 'react'
 import { Nav } from './components/Nav.jsx'
 import { Canvas } from './components/Canvas.jsx'
+import { InfoAlgo } from './components/InfoAlgo.jsx'
 import { ALGORITHM } from './constants.js'
 import confetti from 'canvas-confetti'
 import './App.css'
-
-
 
 function App() {
   const [array, setArray] = useState([10, 15, 20])
   const [arrayLength, setArrayLength] = useState(3)
   const [delay, setDelay] = useState(3)
-  const [algorithm, setAlgorithm] = useState("bubble")
+  const [algorithm, setAlgorithm] = useState("Bubble sort")
 
   const [steps, setSteps] = useState([])
   const [stepIndex, setStepIndex] = useState(0)
   const [isSorting, setIsSorting] = useState(false)
+
   const [activeIndex, setActiveIndex] = useState([])
   const [specialIndex, setSpecialIndex] = useState(null)
+  const [comparations, setComparations] = useState(0)
+  const [moves, setMoves] = useState(0)
 
   const handleAlgorithm = (algo)=>{ setAlgorithm(algo) }
 
@@ -43,16 +45,17 @@ function App() {
     setStepIndex(0)
     setActiveIndex([])
     setSpecialIndex(null)
+    setComparations(0)
+    setMoves(0)
   }
 
   useEffect(()=>{
     if (!isSorting) return
 
     const timer = setTimeout(() => {
-      if (stepIndex >= steps.length) { // revisa si el paso actual no supera el valor total de steps; si lo hace, corta
+      if (stepIndex >= steps.length) { // reseta si no hay mas pasos
         setIsSorting(false)
         setActiveIndex([])
-        setSpecialIndex(null)
         confetti({particleCount: 180, scalar: 1.5})
         return
       }
@@ -61,6 +64,8 @@ function App() {
       setArray(current.arr) // actualiza el array
       setActiveIndex(current.active) // actualiza los indices activos
       setSpecialIndex(current.special ?? null) // ve si hay algun index especial (como un pivot)
+      setMoves(current.moves)
+      setComparations(current.comparations)
       setStepIndex((prev) => prev + 1)
     }, delay)
 
@@ -70,7 +75,7 @@ function App() {
   return (
     <>
       <Nav 
-        algorithm={algorithm}
+        algo={algorithm}
         handleAlgorithm={handleAlgorithm}
         delay={delay}
         setDelay={setDelay} 
@@ -78,6 +83,12 @@ function App() {
         setArrayLength={setArrayLength} 
         generate={generateArray}  
         onStart={onStart}  
+      />
+
+      <InfoAlgo 
+        algo={algorithm}
+        moves={moves}
+        comparations={comparations}
       />
 
       <Canvas 
