@@ -1,13 +1,11 @@
 import { useEffect, useState } from 'react'
 import { Nav } from './components/Nav.jsx'
 import { Canvas } from './components/Canvas.jsx'
-import { getBubbleSteps } from './utils/bubbleSort.js'
+import { ALGORITHM } from './constants.js'
 import confetti from 'canvas-confetti'
 import './App.css'
 
-const ALGORITHM = {
-  "bubble": getBubbleSteps
-}
+
 
 function App() {
   const [array, setArray] = useState([10, 15, 20])
@@ -19,6 +17,7 @@ function App() {
   const [stepIndex, setStepIndex] = useState(0)
   const [isSorting, setIsSorting] = useState(false)
   const [activeIndex, setActiveIndex] = useState([])
+  const [specialIndex, setSpecialIndex] = useState(null)
 
   const handleAlgorithm = (algo)=>{ setAlgorithm(algo) }
 
@@ -43,6 +42,7 @@ function App() {
     setSteps(generatedSteps)
     setStepIndex(0)
     setActiveIndex([])
+    setSpecialIndex(null)
   }
 
   useEffect(()=>{
@@ -52,6 +52,7 @@ function App() {
       if (stepIndex >= steps.length) { // revisa si el paso actual no supera el valor total de steps; si lo hace, corta
         setIsSorting(false)
         setActiveIndex([])
+        setSpecialIndex(null)
         confetti({particleCount: 180, scalar: 1.5})
         return
       }
@@ -59,6 +60,7 @@ function App() {
       const current = steps[stepIndex] // recibe el valor actual de steps
       setArray(current.arr) // actualiza el array
       setActiveIndex(current.active) // actualiza los indices activos
+      setSpecialIndex(current.special ?? null) // ve si hay algun index especial (como un pivot)
       setStepIndex((prev) => prev + 1)
     }, delay)
 
@@ -81,6 +83,7 @@ function App() {
       <Canvas 
         array={array} 
         activeIndex={activeIndex}
+        specialIndex={specialIndex}
       />
     </>
   )
