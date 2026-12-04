@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Nav } from './components/Nav.jsx'
 import { Canvas } from './components/Canvas.jsx'
 import { getBubbleSteps } from './utils/bubbleSort.js'
+import confetti from 'canvas-confetti'
 import './App.css'
 
 const ALGORITHM = {
@@ -51,6 +52,7 @@ function App() {
       if (stepIndex >= steps.length) { // revisa si el paso actual no supera el valor total de steps; si lo hace, corta
         setIsSorting(false)
         setActiveIndex([])
+        confetti({particleCount: 180, scalar: 1.5})
         return
       }
 
