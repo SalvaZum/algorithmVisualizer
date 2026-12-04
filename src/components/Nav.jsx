@@ -7,8 +7,9 @@ export const Nav = ({ algo, handleAlgorithm, delay, setDelay, arrayLength, setAr
     <>
         <nav className="p-4 w-full grid grid-cols-3 gap-4 items-center">
             <div>
-                <button onClick={()=>{handleAlgorithm("Selection sort")}} className={getClases('Selection sort')}>Selection Sort</button>
-                <button onClick={()=>{handleAlgorithm("Bubble sort")}} className={getClases('Bubble sort')}>Bubble Sort</button>
+                <button onClick={()=>{handleAlgorithm("Selection sort")}} className={getClases('Selection sort')}>Selection Sort <span className="text-xs">O(n<sup>2</sup>)</span></button>
+                <button onClick={()=>{handleAlgorithm("Bubble sort")}} className={getClases('Bubble sort')}>Bubble Sort <span className="text-xs">O(n<sup>2</sup>)</span></button>
+                <button onClick={()=>{handleAlgorithm("Insertion sort")}} className={getClases('Insertion sort')}>Insertion Sort <span className="text-xs">O(n<sup>2</sup>)</span></button>
             </div>
             <div className="flex flex-col">
                 <div className="p-3 text-center bg-slate-200 border border-slate-400">
@@ -18,9 +19,9 @@ export const Nav = ({ algo, handleAlgorithm, delay, setDelay, arrayLength, setAr
                         type="range" 
                         name="arrayLength" 
                         id="arrayLength" 
-                        min={3} 
+                        min={15} 
                         max={100} 
-                        defaultValue={10} 
+                        defaultValue={15} 
                     />
                 </div>
                 

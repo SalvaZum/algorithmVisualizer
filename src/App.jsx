@@ -7,8 +7,8 @@ import confetti from 'canvas-confetti'
 import './App.css'
 
 function App() {
-  const [array, setArray] = useState([10, 15, 20])
-  const [arrayLength, setArrayLength] = useState(3)
+  const [array, setArray] = useState([])
+  const [arrayLength, setArrayLength] = useState(15)
   const [delay, setDelay] = useState(3)
   const [algorithm, setAlgorithm] = useState("Bubble sort")
 
