@@ -2,7 +2,7 @@
 
 Aplicación web interactiva para ver, paso a paso, cómo trabajan los algoritmos de ordenamiento más conocidos. Elegís un algoritmo, ajustás la velocidad y la cantidad de elementos, y mirás cómo las barras se comparan, se mueven y terminan ordenadas.
 
-![Vista previa de la aplicación](./docs/preview.gif)
+
 
 **[Ver demo en vivo](https://algorithmvisualizer-sigma.vercel.app)**
 
