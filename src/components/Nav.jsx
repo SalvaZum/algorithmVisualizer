@@ -5,7 +5,7 @@ export const Nav = ({ algo, handleAlgorithm, delay, setDelay, arrayLength, setAr
  
     return(
     <>
-        <nav className="p-4 w-full flex flex-col md:grid md:grid-cols-3 gap-4 items-center">
+        <nav className="p-4 w-full grid grid-cols-3 gap-4 items-center">
             <div>
                 <button onClick={()=>{handleAlgorithm("Selection sort")}} className={getClases('Selection sort')}>Selection Sort <span className="text-xs">O(n<sup>2</sup>)</span></button>
                 <button onClick={()=>{handleAlgorithm("Bubble sort")}} className={getClases('Bubble sort')}>Bubble Sort <span className="text-xs">O(n<sup>2</sup>)</span></button>

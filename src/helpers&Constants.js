@@ -1,6 +1,6 @@
-import { getBubbleSteps } from "./utils/bubbleSort.js"
-import { getSelectionSteps } from "./utils/selectionSort.js"
-import { getInsertionSteps } from "./utils/insertionSort.js"
+import { getBubbleSteps } from "./algorithms/bubbleSort.js"
+import { getSelectionSteps } from "./algorithms/selectionSort.js"
+import { getInsertionSteps } from "./algorithms/insertionSort.js"
 
 export const ALGORITHM = {
   'Bubble sort': getBubbleSteps,
@@ -13,3 +13,5 @@ export const INFO_ALGORITH = {
   'Selection sort': "Busca el elemento mínimo del tramo sin ordenar y lo intercambia con la primera posición de ese tramo, avanzando el límite ordenado paso a paso.",
   'Insertion sort': "Considera que el primer elemento es una lista de un solo elemento ya ordenado. Toma cada elemento del tramo sin ordenar y lo inserta en su posición correcta dentro de la parte ya ordenada, desplazando hacia la derecha los elementos mayores para abrirle lugar."
 }
+
+export const generateNumber = (min, max)=>{ return Math.floor(Math.random() * (max - min) + min) }

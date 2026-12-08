@@ -1,4 +1,4 @@
-import { INFO_ALGORITH } from "../constants.js"
+import { INFO_ALGORITH } from "../helpers&Constants.js"
 
 export const InfoAlgo = ({ algo, moves, comparations })=>{
     const info = INFO_ALGORITH[algo]
